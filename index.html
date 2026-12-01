@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>OSCA INDIA STUDIO — 365-Day Poster &amp; Readymade Frame Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./layout.css" />
+  <link rel="stylesheet" href="./components.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean Non-Overlapping Header Bar -->
+    <header class="studio-header">
+      <div class="header-brand-group">
+        <div class="brand-logo" aria-label="OSCA INDIA STUDIO">
+          <span class="brand-pill">OSCA</span>
+          <h1 class="brand-title">OSCA INDIA STUDIO</h1>
+        </div>
+        <div id="driveStatusPill" class="status-pill status-disconnected" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="driveStatusText">Drive Disconnected</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btnConnectDrive" class="btn btn-primary btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L4.5 15h6.5l4-7L12 2z" />
+            <path d="M4.5 15L8 21h12l-3.5-6H4.5z" />
+            <path d="M15 8l4.5 7H13l-2-3.5" />
+          </svg>
+          <span>Connect <span class="btn-mobile-hide">Google </span>Drive</span>
+        </button>
+
+        <button type="button" id="btnClientId" class="btn btn-secondary btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Client ID</span>
+        </button>
+
+        <button type="button" id="btnSyncDrive" class="btn btn-sync btn-sm">
+          <svg id="syncIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+          <span>Sync Drive</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Viewport-Locked Workstation (Zero Up/Down Page Scroll, Zero Tab Sliding) -->
+    <main id="studioMain" class="studio-main">
+      <!-- Left / Top Live Canvas Workspace -->
+      <section class="studio-left-col" aria-label="Interactive Canvas Workspace">
+        <div class="card canvas-topbar">
+          <div class="ratio-switcher" role="group" aria-label="Canvas Aspect Ratio">
+            <button type="button" class="ratio-btn active" data-ratio="4:5">4:5 (vertical portrait)</button>
+            <button type="button" class="ratio-btn" data-ratio="1:1">1:1 (square)</button>
+            <button type="button" class="ratio-btn" data-ratio="9:16">9:16</button>
+          </div>
+
+          <div class="topbar-right-tools">
+            <div class="poster-nav-group">
+              <button type="button" id="btnPrevPoster" class="btn btn-ghost btn-xs" title="Prev Poster">◄ Prev</button>
+              <div id="posterIndicator" class="poster-indicator" aria-live="polite">28 Nov • Poster #0 of 0</div>
+              <button type="button" id="btnNextPoster" class="btn btn-ghost btn-xs" title="Next Poster">Next ►</button>
+            </div>
+
+            <div class="canvas-aids-group">
+              <button type="button" id="btnToggleGrid" class="btn btn-ghost btn-xs btn-toggle" title="Toggle Grid & Safe Margin Guides">Grid</button>
+              <button type="button" id="btnPreviewFullscreen" class="btn btn-ghost btn-xs btn-toggle" title="Full Canvas Preview">Full</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card canvas-stage-card">
+          <div id="canvasStageWrap" class="canvas-stage-wrap">
+            <div id="canvasViewport" class="canvas-viewport ratio-4-5">
+              <canvas id="studioCanvas" aria-label="Poster and Frame Composition Canvas"></canvas>
+
+              <!-- Visual Empty State -->
+              <div id="canvasEmptyState" class="canvas-empty-overlay">
+                <div class="empty-illustration" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="M21 15l-5-5L5 21" />
+                  </svg>
+                </div>
+                <div class="empty-badge">365-DAY PRO STUDIO</div>
+                <h2>Upload Poster &amp; Readymade Frame</h2>
+                <p>Select a date or load instant demo assets to test drag, pinch zoom, filters, text badges &amp; HD PNG export.</p>
+                <div class="empty-actions">
+                  <button type="button" id="btnEmptyUpload" class="btn btn-primary btn-sm">+ Upload Posters</button>
+                  <button type="button" id="btnLoadDemo" class="btn btn-secondary btn-sm">Load Demo Poster &amp; Frame</button>
+                </div>
+              </div>
+
+              <!-- Crisp Single-Line Canvas HUD -->
+              <div id="canvasHud" class="canvas-hud">
+                <span id="hudActiveTarget" class="hud-pill">Drag: Frame</span>
+                <span id="hudResolution" class="hud-pill hud-muted">1080×1350</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Bar Below Canvas -->
+          <div class="quick-action-bar">
+            <div class="drag-mode-wrap">
+              <label for="dragModeSelect" class="sr-only">Canvas Drag Mode</label>
+              <select id="dragModeSelect" class="select-control drag-mode-select" aria-label="Canvas Drag Layer Mode">
+                <option value="frame">Finger/Drag: Frame</option>
+                <option value="photo">Drag: Photo</option>
+              </select>
+            </div>
+
+            <div class="quick-action-buttons">
+              <button type="button" id="btnAddPhoto" class="btn btn-secondary btn-sm">+ Add Photo</button>
+              <button type="button" id="btnQuickAddText" class="btn btn-secondary btn-sm">+ Text</button>
+
+              <div class="export-split">
+                <button type="button" id="btnExport2x" class="btn btn-ghost btn-sm btn-toggle" title="Toggle 2x Ultra HD">2x HD</button>
+                <button type="button" id="btnSaveDesignDrive" class="btn btn-sync btn-sm" title="Save Composed Design to Drive (User/Date)">Save Drive</button>
+                <button type="button" id="btnDownloadHd" class="btn btn-success btn-sm">Download HD PNG</button>
+                <button type="button" id="btnDownloadJpg" class="btn btn-secondary btn-sm" title="Fast WhatsApp JPG">JPG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right / Bottom Fixed Studio Deck (Zero Sliding Tabs, Zero Page Scroll) -->
+      <aside class="studio-right-col" aria-label="Studio Editing Controls">
+        <!-- 4x2 Visible Tool Grid (All 8 Tool Buttons Visible Without Sliding) -->
+        <nav id="studioTabsBar" class="studio-tabs-bar" aria-label="Editing Tool Sections">
+          <button type="button" class="studio-tab active" data-tab="library">1. Library</button>
+          <button type="button" class="studio-tab" data-tab="poster">2. Poster</button>
+          <button type="button" class="studio-tab" data-tab="frames">3. Frames</button>
+          <button type="button" class="studio-tab" data-tab="frame-edit">4. Frame</button>
+          <button type="button" class="studio-tab" data-tab="pro-fx">5. Pro FX</button>
+          <button type="button" class="studio-tab" data-tab="text">6. Text</button>
+          <button type="button" class="studio-tab" data-tab="layers">7. Layers</button>
+          <button type="button" class="studio-tab" data-tab="hindi">8. Hindi</button>
+        </nav>
+
+        <!-- Active Tool Panel Slot (1 Panel Shown at a Time for Zero Scroll) -->
+        <div class="studio-panels-scroll">
+          <!-- Panel 1: 365-Day Poster Library -->
+          <section class="card control-card studio-panel" data-panel="library" aria-labelledby="sec1Heading">
+            <div class="card-header-compact">
+              <h2 id="sec1Heading" class="card-heading">1. 365-Day Poster Library</h2>
+              <span id="posterCountBadge" class="badge badge-count">0 Posters</span>
+            </div>
+
+            <div class="panel-body">
+              <div class="date-selector-row">
+                <div class="field-group">
+                  <label for="studioUserNameInput" class="field-label">User Name</label>
+                  <input id="studioUserNameInput" type="text" class="text-input" placeholder="e.g. Rahul" autocomplete="off" />
+                </div>
+                <div class="field-group">
+                  <label for="monthSelect" class="field-label">Month</label>
+                  <select id="monthSelect" class="select-control"></select>
+                </div>
+                <div class="field-group field-date">
+                  <label for="dateSelect" class="field-label">Date</label>
+                  <select id="dateSelect" class="select-control"></select>
+                </div>
+              </div>
+              <div id="driveFolderHint" class="drive-path-hint" title="Google Drive Upload Folder">Drive Folder: OSCA_INDIA_STUDIO / OSCA_User / 28_November</div>
+
+              <div class="action-row">
+                <button type="button" id="btnUploadPosters" class="btn btn-primary btn-sm flex-1">+ Upload Posters</button>
+                <button type="button" id="btnDeleteActivePoster" class="btn btn-danger btn-sm" disabled>Delete</button>
+              </div>
+
+              <div id="posterThumbStrip" class="thumb-grid-4" role="list" aria-label="Posters for selected date">
+                <div class="strip-empty">No posters uploaded for this date yet.</div>
+              </div>
+
+              <div id="posterPagerBar" class="pager-bar hidden">
+                <button type="button" id="btnPosterPagePrev" class="btn btn-ghost btn-xs">◄ Prev</button>
+                <span id="posterPageLabel" class="sub-label">Page 1/1</span>
+                <button type="button" id="btnPosterPageNext" class="btn btn-ghost btn-xs">Next ►</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 2: Main Poster Controls -->
+          <section class="card control-card studio-panel" data-panel="poster" data-panel-hidden="true" aria-labelledby="sec2Heading">
+            <div class="card-header-compact">
+              <h2 id="sec2Heading" class="card-heading">2. Main Poster Controls</h2>
+              <div class="history-btn-group">
+                <button type="button" id="btnPosterUndo" class="btn btn-ghost btn-xs" disabled>↺ Undo</button>
+                <button type="button" id="btnPosterRedo" class="btn btn-ghost btn-xs" disabled>↻ Redo</button>
+                <button type="button" id="btnPosterReset" class="btn btn-ghost btn-xs" title="Reset Poster">↺</button>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <div class="lock-row">
+                <label class="checkbox-label" for="chkLockPoster">
+                  <input type="checkbox" id="chkLockPoster" class="checkbox-input switch-input" />
+                  <span>Lock Main Poster</span>
+                </label>
+                <div class="inline-controls-row">
+                  <button type="button" id="btnPosterFitContain" class="btn btn-ghost btn-xs btn-toggle active">Fit</button>
+                  <button type="button" id="btnPosterFitCover" class="btn btn-ghost btn-xs btn-toggle">Fill</button>
+                  <span id="posterLockStatus" class="lock-badge unlocked">Unlocked</span>
+                </div>
+              </div>
+
+              <div class="compact-edit-grid">
+                <div class="dpad-block">
+                  <div class="dpad-grid" role="group" aria-label="Poster Directional Controls">
+                    <span class="dpad-spacer"></span>
+                    <button type="button" class="dpad-btn" data-target="poster" data-dir="up" aria-label="Slide Poster Up">▲</button>
+                    <span class="dpad-spacer"></span>
+
+                    <button type="button" class="dpad-btn" data-target="poster" data-dir="left" aria-label="Slide Poster Left">◄</button>
+                    <button type="button" class="dpad-btn dpad-center" data-target="poster" data-dir="center">Center</button>
+                    <button type="button" class="dpad-btn" data-target="poster" data-dir="right" aria-label="Slide Poster Right">►</button>
+
+                    <span class="dpad-spacer"></span>
+                    <button type="button" class="dpad-btn" data-target="poster" data-dir="down" aria-label="Slide Poster Down">▼</button>
+                    <span class="dpad-spacer"></span>
+                  </div>
+                  <div class="inline-controls-row">
+                    <button type="button" id="btnPosterFlipH" class="btn btn-ghost btn-xs btn-toggle">↔ Flip</button>
+                    <button type="button" id="btnPosterFlipV" class="btn btn-ghost btn-xs btn-toggle">↕ Flip</button>
+                  </div>
+                </div>
+
+                <div class="compact-sliders-col">
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="posterZoomSlider" class="field-label">Poster Zoom In / Out</label>
+                      <span id="posterZoomValue" class="value-chip">100%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="posterZoomSlider" data-step-delta="-5" aria-label="Zoom Out">−</button>
+                      <input id="posterZoomSlider" type="range" min="20" max="300" value="100" step="1" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="posterZoomSlider" data-step-delta="5" aria-label="Zoom In">+</button>
+                    </div>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="posterRotateSlider" class="field-label">Rotate</label>
+                      <span id="posterRotateValue" class="value-chip">0°</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="posterRotateSlider" data-step-delta="-15" aria-label="Rotate Left">−</button>
+                      <input id="posterRotateSlider" type="range" min="-180" max="180" value="0" step="1" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="posterRotateSlider" data-step-delta="15" aria-label="Rotate Right">+</button>
+                    </div>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="posterOpacitySlider" class="field-label">Opacity</label>
+                      <span id="posterOpacityValue" class="value-chip">100%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="posterOpacitySlider" data-step-delta="-10">−</button>
+                      <input id="posterOpacitySlider" type="range" min="10" max="100" value="100" step="1" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="posterOpacitySlider" data-step-delta="10">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 3: Readymade Frames -->
+          <section class="card control-card studio-panel" data-panel="frames" data-panel-hidden="true" aria-labelledby="sec3Heading">
+            <div class="card-header-compact">
+              <h2 id="sec3Heading" class="card-heading">3. Readymade Frames</h2>
+              <span id="frameCountBadge" class="badge badge-count">0 Frames</span>
+            </div>
+
+            <div class="panel-body">
+              <div class="action-row">
+                <button type="button" id="btnUploadFrames" class="btn btn-primary btn-sm flex-1">+ Upload PNG</button>
+                <button type="button" id="btnDeleteActiveFrame" class="btn btn-danger btn-sm" disabled>Delete</button>
+                <button type="button" id="btnNoneFrame" class="btn btn-secondary btn-sm">None</button>
+              </div>
+
+              <div class="lock-row">
+                <label class="checkbox-label" for="chkLockFrame">
+                  <input type="checkbox" id="chkLockFrame" class="checkbox-input switch-input" />
+                  <span>Lock Frame (Set Hone Ke Baad)</span>
+                </label>
+                <span id="frameLockStatus" class="lock-badge unlocked">Unlocked</span>
+              </div>
+
+              <div id="frameThumbGrid" class="thumb-grid-4" role="list" aria-label="Readymade PNG Frames Gallery">
+                <div class="strip-empty">No transparent PNG frames uploaded yet.</div>
+              </div>
+
+              <div id="framePagerBar" class="pager-bar hidden">
+                <button type="button" id="btnFramePagePrev" class="btn btn-ghost btn-xs">◄ Prev</button>
+                <span id="framePageLabel" class="sub-label">Page 1/1</span>
+                <button type="button" id="btnFramePageNext" class="btn btn-ghost btn-xs">Next ►</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 4: Frame Slide, Crop & Undo/Redo (Button Sub-Modes for Zero Scroll) -->
+          <section class="card control-card studio-panel" data-panel="frame-edit" data-panel-hidden="true" aria-labelledby="sec4Heading">
+            <div class="card-header-compact">
+              <h2 id="sec4Heading" class="card-heading">4. Frame Slide, Crop &amp; Undo/Redo</h2>
+              <div class="history-btn-group">
+                <button type="button" id="btnSaveFrameDrive" class="btn btn-sync btn-xs" title="Save Designed Frame to Drive">Save Frame</button>
+                <button type="button" id="btnFrameUndo" class="btn btn-ghost btn-xs" disabled>↺ Undo</button>
+                <button type="button" id="btnFrameRedo" class="btn btn-ghost btn-xs" disabled>↻ Redo</button>
+                <button type="button" id="btnFrameReset" class="btn btn-ghost btn-xs" title="Reset Frame">↺</button>
+              </div>
+            </div>
+
+            <div class="submode-bar" role="group" aria-label="Frame Edit Sub-Modes">
+              <button type="button" class="submode-btn active" data-subgroup="frame" data-submode="move">Move &amp; Scale</button>
+              <button type="button" class="submode-btn" data-subgroup="frame" data-submode="crop">4-Side Crop</button>
+              <button type="button" class="submode-btn" data-subgroup="frame" data-submode="transform">Rotate &amp; Opacity</button>
+            </div>
+
+            <div class="panel-body">
+              <div class="submode-pane" data-subpane-group="frame" data-subpane="move">
+                <div class="compact-edit-grid">
+                  <div class="dpad-block">
+                    <div class="dpad-grid" role="group" aria-label="Frame Directional Controls">
+                      <span class="dpad-spacer"></span>
+                      <button type="button" class="dpad-btn" data-target="frame" data-dir="up" aria-label="Slide Frame Up">▲</button>
+                      <span class="dpad-spacer"></span>
+
+                      <button type="button" class="dpad-btn" data-target="frame" data-dir="left" aria-label="Slide Frame Left">◄</button>
+                      <button type="button" class="dpad-btn dpad-center" data-target="frame" data-dir="center">Center</button>
+                      <button type="button" class="dpad-btn" data-target="frame" data-dir="right" aria-label="Slide Frame Right">►</button>
+
+                      <span class="dpad-spacer"></span>
+                      <button type="button" class="dpad-btn" data-target="frame" data-dir="down" aria-label="Slide Frame Down">▼</button>
+                      <span class="dpad-spacer"></span>
+                    </div>
+                  </div>
+
+                  <div class="compact-sliders-col">
+                    <div class="slider-block">
+                      <div class="slider-header">
+                        <label for="frameScaleSlider" class="field-label">Frame Size / Scale</label>
+                        <span id="frameScaleValue" class="value-chip">100%</span>
+                      </div>
+                      <div class="stepper-row">
+                        <button type="button" class="step-btn" data-step-slider="frameScaleSlider" data-step-delta="-5">−</button>
+                        <input id="frameScaleSlider" type="range" min="20" max="250" value="100" step="1" class="range-slider" />
+                        <button type="button" class="step-btn" data-step-slider="frameScaleSlider" data-step-delta="5">+</button>
+                      </div>
+                    </div>
+
+                    <div class="inline-controls-row">
+                      <button type="button" id="btnFrameFitCanvas" class="btn btn-secondary btn-xs flex-1">Fit 100%</button>
+                      <button type="button" id="btnFrameFlipH" class="btn btn-ghost btn-xs btn-toggle">↔ Flip</button>
+                      <button type="button" id="btnFrameFlipV" class="btn btn-ghost btn-xs btn-toggle">↕ Flip</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submode-pane hidden" data-subpane-group="frame" data-subpane="crop">
+                <div class="crop-grid-2x2">
+                  <div class="crop-row">
+                    <div class="slider-header">
+                      <label for="frameCropTopSlider" class="sub-label">Crop Top (%)</label>
+                      <span id="frameCropTopValue" class="value-chip">0%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="frameCropTopSlider" data-step-delta="-2">−</button>
+                      <input id="frameCropTopSlider" type="range" min="0" max="45" value="0" step="1" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="frameCropTopSlider" data-step-delta="2">+</button>
+                    </div>
+                  </div>
+
+                  <div class="crop-row">
+                    <div class="slider-header">
+                      <label for="frameCropBottomSlider" class="sub-label">Crop Bottom (%)</label>
+                      <span id="frameCropBottomValue" class="value-chip">0%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="frameCropBottomSlider" data-step-delta="-2">−</button>
+                      <input id="frameCropBottomSlider" type="range" min="0" max="45" value="0" step="1" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="frameCropBottomSlider" data-step-delta="2">+</button>
+                    </div>
+                  </div>
+
+                  <div class="crop-row">
+                    <div class="slider-header">
+                      <label for="frameCropLeftSlider" class="sub-label">Crop Left (%)</label>
+                      <span id="frameCropLeftValue" class="value-chip">0%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="frameCropLeftSlider" data-step-delta="-2">−</button>
+                      <input id="frameCropLeftSlider" type="range" min="0" max="45" value="0" step="1" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="frameCropLeftSlider" data-step-delta="2">+</button>
+                    </div>
+                  </div>
+
+                  <div class="crop-row">
+                    <div class="slider-header">
+                      <label for="frameCropRightSlider" class="sub-label">Crop Right (%)</label>
+                      <span id="frameCropRightValue" class="value-chip">0%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="frameCropRightSlider" data-step-delta="-2">−</button>
+                      <input id="frameCropRightSlider" type="range" min="0" max="45" value="0" step="1" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="frameCropRightSlider" data-step-delta="2">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submode-pane hidden" data-subpane-group="frame" data-subpane="transform">
+                <div class="fx-grid-2x2">
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="frameRotateSlider" class="field-label">Rotate</label>
+                      <span id="frameRotateValue" class="value-chip">0°</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="frameRotateSlider" data-step-delta="-15">−</button>
+                      <input id="frameRotateSlider" type="range" min="-180" max="180" value="0" step="1" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="frameRotateSlider" data-step-delta="15">+</button>
+                    </div>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="frameOpacitySlider" class="field-label">Opacity</label>
+                      <span id="frameOpacityValue" class="value-chip">100%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="frameOpacitySlider" data-step-delta="-10">−</button>
+                      <input id="frameOpacitySlider" type="range" min="10" max="100" value="100" step="1" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="frameOpacitySlider" data-step-delta="10">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 5: Pro FX, Color, BG Studio & Extra Photo -->
+          <section class="card control-card studio-panel" data-panel="pro-fx" data-panel-hidden="true" aria-labelledby="sec5Heading">
+            <div class="card-header-compact">
+              <h2 id="sec5Heading" class="card-heading">5. Pro FX, Color &amp; BG Studio</h2>
+              <button type="button" id="btnResetFx" class="btn btn-ghost btn-xs">↺ Reset FX</button>
+            </div>
+
+            <div class="submode-bar" role="group" aria-label="Pro FX Sub-Modes">
+              <button type="button" class="submode-btn active" data-subgroup="fx" data-submode="filters">Filters</button>
+              <button type="button" class="submode-btn" data-subgroup="fx" data-submode="color">Color &amp; Vignette</button>
+              <button type="button" class="submode-btn" data-subgroup="fx" data-submode="bg">BG Studio</button>
+              <button type="button" class="submode-btn" data-subgroup="fx" data-submode="extra">Extra Photo</button>
+            </div>
+
+            <div class="panel-body">
+              <div class="submode-pane" data-subpane-group="fx" data-subpane="filters">
+                <div class="preset-chips-row" role="group" aria-label="Poster Filter Presets">
+                  <button type="button" class="preset-chip active" data-fx-preset="normal">Original</button>
+                  <button type="button" class="preset-chip" data-fx-preset="vibrant">Vibrant</button>
+                  <button type="button" class="preset-chip" data-fx-preset="warm">Warm Gold</button>
+                  <button type="button" class="preset-chip" data-fx-preset="crisp">Crisp HD</button>
+                  <button type="button" class="preset-chip" data-fx-preset="bw">B&amp;W</button>
+                  <button type="button" class="preset-chip" data-fx-preset="softbg">Soft Blur</button>
+                </div>
+
+                <div class="fx-grid-2x2">
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="fxBrightnessSlider" class="sub-label">Brightness</label>
+                      <span id="fxBrightnessValue" class="value-chip">100%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="fxBrightnessSlider" data-step-delta="-5">−</button>
+                      <input id="fxBrightnessSlider" type="range" min="50" max="150" value="100" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="fxBrightnessSlider" data-step-delta="5">+</button>
+                    </div>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="fxContrastSlider" class="sub-label">Contrast</label>
+                      <span id="fxContrastValue" class="value-chip">100%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="fxContrastSlider" data-step-delta="-5">−</button>
+                      <input id="fxContrastSlider" type="range" min="50" max="150" value="100" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="fxContrastSlider" data-step-delta="5">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submode-pane hidden" data-subpane-group="fx" data-subpane="color">
+                <div class="fx-grid-2x2">
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="fxSaturationSlider" class="sub-label">Saturation</label>
+                      <span id="fxSaturationValue" class="value-chip">100%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="fxSaturationSlider" data-step-delta="-10">−</button>
+                      <input id="fxSaturationSlider" type="range" min="0" max="200" value="100" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="fxSaturationSlider" data-step-delta="10">+</button>
+                    </div>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="fxVignetteSlider" class="sub-label">Vignette</label>
+                      <span id="fxVignetteValue" class="value-chip">0%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="fxVignetteSlider" data-step-delta="-10">−</button>
+                      <input id="fxVignetteSlider" type="range" min="0" max="85" value="0" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="fxVignetteSlider" data-step-delta="10">+</button>
+                    </div>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="fxSepiaSlider" class="sub-label">Warm Sepia</label>
+                      <span id="fxSepiaValue" class="value-chip">0%</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="fxSepiaSlider" data-step-delta="-10">−</button>
+                      <input id="fxSepiaSlider" type="range" min="0" max="100" value="0" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="fxSepiaSlider" data-step-delta="10">+</button>
+                    </div>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="fxBlurSlider" class="sub-label">BG Blur</label>
+                      <span id="fxBlurValue" class="value-chip">0px</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="fxBlurSlider" data-step-delta="-1">−</button>
+                      <input id="fxBlurSlider" type="range" min="0" max="12" value="0" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="fxBlurSlider" data-step-delta="1">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submode-pane hidden" data-subpane-group="fx" data-subpane="bg">
+                <div class="bg-swatch-grid">
+                  <button type="button" class="bg-swatch-btn active" data-bg-preset="solid" style="background:#0f172a;">Slate</button>
+                  <button type="button" class="bg-swatch-btn" data-bg-preset="saffron" style="background:linear-gradient(135deg,#7c2d12,#ea580c);">Saffron</button>
+                  <button type="button" class="bg-swatch-btn" data-bg-preset="royal" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);">Royal</button>
+                  <button type="button" class="bg-swatch-btn" data-bg-preset="gold" style="background:linear-gradient(135deg,#451a03,#b45309);">Gold</button>
+                  <button type="button" class="bg-swatch-btn" data-bg-preset="emerald" style="background:linear-gradient(135deg,#022c22,#065f46);">Emerald</button>
+                  <button type="button" class="bg-swatch-btn" data-bg-preset="crimson" style="background:linear-gradient(135deg,#450a0a,#991b1b);">Crimson</button>
+                  <button type="button" class="bg-swatch-btn" data-bg-solid="#000000" style="background:#000000;">Black</button>
+                  <button type="button" class="bg-swatch-btn" data-bg-solid="#ffffff" style="background:#ffffff;color:#0f172a;text-shadow:none;">White</button>
+                </div>
+                <div class="inline-controls-row" style="margin-top:8px;">
+                  <label for="canvasBgInput" class="field-label">Custom BG Color:</label>
+                  <input id="canvasBgInput" type="color" value="#0f172a" class="color-dot-input" aria-label="Canvas Background Color" />
+                </div>
+              </div>
+
+              <div class="submode-pane hidden" data-subpane-group="fx" data-subpane="extra">
+                <div id="extraPhotoEmptyHint" class="strip-empty">
+                  Tap "+ Add Photo" below canvas to insert a cutout headshot or logo layer.
+                </div>
+
+                <div id="extraPhotoProBox" class="hidden">
+                  <div class="inline-controls-row" style="margin-bottom:6px; justify-content:space-between;">
+                    <div class="inline-controls-row">
+                      <button type="button" class="btn btn-ghost btn-xs shape-btn active" data-extra-shape="circle">Circle</button>
+                      <button type="button" class="btn btn-ghost btn-xs shape-btn" data-extra-shape="rounded">Rounded</button>
+                      <button type="button" class="btn btn-ghost btn-xs shape-btn" data-extra-shape="rect">Rect</button>
+                    </div>
+                    <div class="inline-controls-row">
+                      <button type="button" id="btnExtraFlipH" class="btn btn-ghost btn-xs btn-toggle">↔ Flip</button>
+                      <button type="button" id="btnCenterExtraPhoto" class="btn btn-ghost btn-xs">Center</button>
+                      <button type="button" id="btnRemoveExtraPhoto" class="btn btn-danger btn-xs">Del</button>
+                    </div>
+                  </div>
+
+                  <div class="fx-grid-2x2">
+                    <div class="slider-block">
+                      <div class="slider-header">
+                        <label for="extraPhotoScale" class="sub-label">Size</label>
+                        <span id="extraPhotoScaleVal" class="value-chip">42%</span>
+                      </div>
+                      <div class="stepper-row">
+                        <button type="button" class="step-btn" data-step-slider="extraPhotoScale" data-step-delta="-4">−</button>
+                        <input id="extraPhotoScale" type="range" min="10" max="150" value="42" class="range-slider" />
+                        <button type="button" class="step-btn" data-step-slider="extraPhotoScale" data-step-delta="4">+</button>
+                      </div>
+                    </div>
+
+                    <div class="slider-block">
+                      <div class="slider-header">
+                        <label for="extraBorderSlider" class="sub-label">Border Ring</label>
+                        <span id="extraBorderValue" class="value-chip">6px</span>
+                      </div>
+                      <div class="stepper-row">
+                        <button type="button" class="step-btn" data-step-slider="extraBorderSlider" data-step-delta="-2">−</button>
+                        <input id="extraBorderSlider" type="range" min="0" max="20" value="6" class="range-slider" />
+                        <button type="button" class="step-btn" data-step-slider="extraBorderSlider" data-step-delta="2">+</button>
+                      </div>
+                    </div>
+
+                    <div class="slider-block">
+                      <div class="slider-header">
+                        <label for="extraRotateSlider" class="sub-label">Rotate</label>
+                        <span id="extraRotateValue" class="value-chip">0°</span>
+                      </div>
+                      <div class="stepper-row">
+                        <button type="button" class="step-btn" data-step-slider="extraRotateSlider" data-step-delta="-15">−</button>
+                        <input id="extraRotateSlider" type="range" min="-180" max="180" value="0" class="range-slider" />
+                        <button type="button" class="step-btn" data-step-slider="extraRotateSlider" data-step-delta="15">+</button>
+                      </div>
+                    </div>
+
+                    <div class="inline-controls-row" style="align-self:end;">
+                      <input id="extraBorderColor" type="color" value="#f97316" class="color-dot-input" title="Border Color" />
+                      <label class="checkbox-label" for="chkExtraShadow">
+                        <input type="checkbox" id="chkExtraShadow" class="checkbox-input switch-input" checked />
+                        <span>Shadow</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 6: Custom Text, Stickers & Stroke -->
+          <section class="card control-card studio-panel" data-panel="text" data-panel-hidden="true" aria-labelledby="sec6Heading">
+            <div class="card-header-compact">
+              <h2 id="sec6Heading" class="card-heading">6. Custom Text &amp; Badges</h2>
+              <div class="inline-controls-row">
+                <button type="button" id="btnAddTextLayer" class="btn btn-primary btn-xs">+ Add Text</button>
+                <button type="button" id="btnDuplicateText" class="btn btn-secondary btn-xs hidden">Duplicate</button>
+              </div>
+            </div>
+
+            <div class="preset-chips-row">
+              <button type="button" class="preset-chip text-preset-btn" data-text-preset="हार्दिक शुभकामनाएं! 🙏">+ शुभकामनाएं</button>
+              <button type="button" class="preset-chip text-preset-btn" data-text-preset="🇮🇳 जय हिंद • वंदे मातरम्">+ जय हिंद</button>
+              <button type="button" class="preset-chip text-preset-btn" data-text-preset="आपका नाम • OSCA INDIA">+ Name</button>
+              <button type="button" class="preset-chip text-preset-btn" data-text-preset="📞 +91 98XXX XXXXX">+ Phone</button>
+            </div>
+
+            <div id="textLayersList" class="text-layer-pills">
+              <span class="sub-label">Tap "+ Add Text" or a preset pill to add Hindi/English text on poster.</span>
+            </div>
+
+            <div id="textEditorBox" class="hidden panel-body">
+              <div class="submode-bar" role="group" aria-label="Text Editor Sub-Modes">
+                <button type="button" class="submode-btn active" data-subgroup="text" data-submode="content">Text &amp; Font</button>
+                <button type="button" class="submode-btn" data-subgroup="text" data-submode="style">Size, Color &amp; Stroke</button>
+              </div>
+
+              <div class="submode-pane" data-subpane-group="text" data-subpane="content">
+                <textarea id="textContentInput" class="text-input" rows="2" placeholder="Type Hindi or English text..."></textarea>
+                <div class="inline-controls-row" style="margin-top:6px; justify-content:space-between;">
+                  <select id="textFontSelect" class="select-control select-sm" aria-label="Text Font Family">
+                    <option value='"Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif'>Devanagari + Modern</option>
+                    <option value='"Plus Jakarta Sans", sans-serif'>Modern Bold Sans</option>
+                    <option value='Georgia, "Times New Roman", serif'>Classic Serif</option>
+                    <option value='monospace'>Monospace</option>
+                  </select>
+                  <div class="inline-controls-row">
+                    <button type="button" class="btn btn-ghost btn-xs text-align-btn" data-text-align="left">L</button>
+                    <button type="button" class="btn btn-ghost btn-xs text-align-btn active" data-text-align="center">C</button>
+                    <button type="button" class="btn btn-ghost btn-xs text-align-btn" data-text-align="right">R</button>
+                    <button type="button" id="btnTextCenter" class="btn btn-ghost btn-xs">Center</button>
+                    <button type="button" id="btnDeleteTextLayer" class="btn btn-danger btn-xs">Del</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submode-pane hidden" data-subpane-group="text" data-subpane="style">
+                <div class="fx-grid-2x2">
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="textSizeSlider" class="sub-label">Font Size</label>
+                      <span id="textSizeValue" class="value-chip">52px</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="textSizeSlider" data-step-delta="-4">−</button>
+                      <input id="textSizeSlider" type="range" min="18" max="140" value="52" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="textSizeSlider" data-step-delta="4">+</button>
+                    </div>
+                  </div>
+
+                  <div class="slider-block">
+                    <div class="slider-header">
+                      <label for="textStrokeSlider" class="sub-label">Outline</label>
+                      <span id="textStrokeValue" class="value-chip">0px</span>
+                    </div>
+                    <div class="stepper-row">
+                      <button type="button" class="step-btn" data-step-slider="textStrokeSlider" data-step-delta="-1">−</button>
+                      <input id="textStrokeSlider" type="range" min="0" max="10" value="0" class="range-slider" />
+                      <button type="button" class="step-btn" data-step-slider="textStrokeSlider" data-step-delta="1">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="inline-controls-row" style="margin-top:6px;">
+                  <label class="sub-label">Text</label>
+                  <input id="textColorInput" type="color" value="#ffffff" class="color-dot-input" title="Text Color" />
+                  <label class="checkbox-label" for="chkTextHasBg">
+                    <input type="checkbox" id="chkTextHasBg" class="checkbox-input switch-input" checked />
+                    <span>BG</span>
+                  </label>
+                  <input id="textBgColorInput" type="color" value="#f97316" class="color-dot-input" title="Badge BG Color" />
+                  <input id="textStrokeColorInput" type="color" value="#0f172a" class="color-dot-input" title="Outline Color" />
+                  <label class="checkbox-label" for="chkTextBold">
+                    <input type="checkbox" id="chkTextBold" class="checkbox-input switch-input" checked />
+                    <span>Bold</span>
+                  </label>
+                  <label class="checkbox-label" for="chkTextShadow">
+                    <input type="checkbox" id="chkTextShadow" class="checkbox-input switch-input" checked />
+                    <span>Shadow</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 7: Studio Layers & Z-Order Manager -->
+          <section class="card control-card studio-panel" data-panel="layers" data-panel-hidden="true" aria-labelledby="sec7Heading">
+            <div class="card-header-compact">
+              <h2 id="sec7Heading" class="card-heading">7. Layers &amp; Canvas Order</h2>
+              <button type="button" id="btnResetAllCanvas" class="btn btn-danger btn-xs">↺ Reset All</button>
+            </div>
+
+            <div class="panel-body">
+              <div class="layer-row">
+                <span class="layer-row-title">🔤 Text Badges (<span id="layerTextCount">0</span>)</span>
+                <div class="layer-row-actions">
+                  <button type="button" id="btnVisText" class="btn btn-ghost btn-xs btn-toggle active">Shown</button>
+                  <button type="button" class="btn btn-secondary btn-xs" data-select-drag="text">Drag</button>
+                </div>
+              </div>
+
+              <div class="layer-row">
+                <span class="layer-row-title">🖼️ Readymade Frame</span>
+                <div class="layer-row-actions">
+                  <button type="button" id="btnVisFrame" class="btn btn-ghost btn-xs btn-toggle active">Shown</button>
+                  <button type="button" class="btn btn-secondary btn-xs" data-select-drag="frame">Drag</button>
+                </div>
+              </div>
+
+              <div class="layer-row">
+                <span class="layer-row-title">👤 Extra Photo</span>
+                <div class="layer-row-actions">
+                  <button type="button" id="btnExtraZOrder" class="btn btn-ghost btn-xs" title="Place Above or Below Frame">Below Frame</button>
+                  <button type="button" id="btnVisExtra" class="btn btn-ghost btn-xs btn-toggle active">Shown</button>
+                  <button type="button" class="btn btn-secondary btn-xs" data-select-drag="extraPhoto">Drag</button>
+                </div>
+              </div>
+
+              <div class="layer-row">
+                <span class="layer-row-title">🎨 Main Poster</span>
+                <div class="layer-row-actions">
+                  <button type="button" id="btnVisPoster" class="btn btn-ghost btn-xs btn-toggle active">Shown</button>
+                  <button type="button" class="btn btn-secondary btn-xs" data-select-drag="photo">Drag</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 8: Hindi Content & Hashtags Auto-Generator -->
+          <section class="card content-card studio-panel" data-panel="hindi" data-panel-hidden="true" aria-labelledby="contentHeading">
+            <div class="card-header-compact">
+              <h2 id="contentHeading" class="card-heading">HINDI CONTENT &amp; HASHTAGS (AUTO BY DATE)</h2>
+              <span id="dateFestivalBadge" class="badge badge-accent">Auto Greeting</span>
+            </div>
+
+            <div class="content-toolbar">
+              <select id="festivalPresetSelect" class="select-control select-sm" aria-label="Festival Quick Preset">
+                <option value="">Festival Preset...</option>
+              </select>
+              <button type="button" id="btnAutoHindi" class="btn btn-primary btn-xs">Auto Hindi</button>
+              <button type="button" id="btnSaveContentDrive" class="btn btn-sync btn-xs">Save to Drive</button>
+            </div>
+
+            <textarea
+              id="captionTextarea"
+              class="caption-textarea"
+              rows="4"
+              placeholder="Auto-generated Hindi greetings and trending hashtags appear here..."
+              aria-label="Hindi Caption and Hashtags"
+            ></textarea>
+
+            <div class="content-footer-actions">
+              <button type="button" id="btnCopyHindi" class="btn btn-secondary btn-sm">Copy Hindi Content</button>
+              <button type="button" id="btnDownloadTxt" class="btn btn-success btn-sm">Download Text (.txt)</button>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input id="inputPosterFiles" type="file" accept="image/*" multiple hidden />
+  <input id="inputFrameFiles" type="file" accept="image/png,image/*" multiple hidden />
+  <input id="inputExtraPhotoFile" type="file" accept="image/*" hidden />
+
+  <!-- Google OAuth Client ID Configuration Modal -->
+  <div id="clientIdModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clientIdModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="clientIdModalTitle">Google OAuth Client ID (5TB Drive Auto-Sync)</h3>
+        <button type="button" id="btnCloseClientIdModal" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Enter your Google Cloud Web OAuth 2.0 Client ID to enable persistent 5TB Google Drive sync across mobile and desktop devices using scope <code>https://www.googleapis.com/auth/drive.file</code>.
+        </p>
+
+        <div class="field-group">
+          <label for="modalUserNameInput" class="field-label">User / Client Name (Drive Folder Name)</label>
+          <input
+            id="modalUserNameInput"
+            type="text"
+            class="text-input"
+            placeholder="Defaults to Google Account Name (e.g. Rahul Sharma)"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="clientIdInput" class="field-label">Google OAuth Client ID</label>
+          <input
+            id="clientIdInput"
+            type="text"
+            class="text-input"
+            placeholder="1234567890-xxxxxxxxxxxxxxxx.apps.googleusercontent.com"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="origin-helper">
+          <span class="field-label">Authorized JavaScript Origin (Add this in Google Cloud Console):</span>
+          <div class="origin-copy-row">
+            <code id="currentOriginCode">http://localhost:3000</code>
+            <button type="button" id="btnCopyOrigin" class="btn btn-secondary btn-xs">Copy Origin</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnClearClientId" class="btn btn-ghost">Clear</button>
+        <button type="button" id="btnSaveClientId" class="btn btn-primary">Save Client ID</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Flat Modular Studio Scripts -->
+  <script defer src="./calendar-data.js"></script>
+  <script defer src="./store.js"></script>
+  <script defer src="./canvas-engine.js"></script>
+  <script defer src="./drive-sync.js"></script>
+  <script defer src="./demo-assets.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

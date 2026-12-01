@@ -1,0 +1,18 @@
+{
+  "name": "osca-india-studio",
+  "version": "1.0.0",
+  "description": "OSCA INDIA STUDIO - 365-Day Poster & Readymade Frame Studio with Google Drive Auto-Sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "poster-studio",
+    "frame-editor",
+    "google-drive",
+    "canvas",
+    "hindi-content"
+  ],
+  "license": "MIT"
+}
